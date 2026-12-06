@@ -1,4 +1,4 @@
-// Cosmetiq — front-end (PWA). Tudo em pt-BR.
+// Cosmetiq — interface web responsiva. Tudo em pt-BR.
 // Os dados ficam no servidor; o token fica só neste aparelho.
 const $ = (s) => document.querySelector(s);
 const BRL = (v) =>
@@ -16,11 +16,6 @@ const formaNome = {
 };
 let token = localStorage.getItem("gr_token") || "";
 let user = null;
-let deferredPrompt = null;
-window.addEventListener("beforeinstallprompt", (e) => {
-  e.preventDefault();
-  deferredPrompt = e;
-});
 
 // Base da API: na raiz é '', no AlwaysData é '/gestao-revenda'.
 // Detecta pelo endereço da página, então funciona nos dois lugares.
@@ -486,28 +481,6 @@ async function carregarRelatorios() {
     $("#relLista").innerHTML = emptyState("Sem vendas no período", "Altere o intervalo para consultar outros resultados.", "sales");
   }
 }
-
-// ---------- Instalar ----------
-function mostrarInstalar() {
-  abrirModal(`<h2>Instalar no celular (Android)</h2>
-    <div class="passo"><b>1.</b> Abra o app no Chrome do celular.</div>
-    <div class="passo"><b>2.</b> Toque nos três pontinhos ⋮ no canto superior direito.</div>
-    <div class="passo"><b>3.</b> Toque em <b>“Instalar app”</b> ou <b>“Adicionar à tela inicial”</b>.</div>
-    <div class="passo"><b>4.</b> Confirme em <b>Instalar</b>.</div>
-    <div class="passo"><b>5.</b> O ícone rosa vai aparecer na tela inicial, como um app normal.</div>
-    <p class="muted">Sem Play Store. Depois de instalado, entre com seu usuário e senha — seus dados ficam salvos no servidor.</p>
-    <div class="acoes"><button type="button" id="btnInstalarAgora">Instalar agora</button>
-    <button type="button" class="sec" onclick="fecharModal()">Fechar</button></div>`);
-  $("#btnInstalarAgora").onclick = async () => {
-    if (deferredPrompt) {
-      deferredPrompt.prompt();
-      await deferredPrompt.userChoice;
-      deferredPrompt = null;
-    } else aviso("No Chrome, use os três pontinhos ⋮ → “Instalar app”.");
-  };
-}
-$("#btnInstalar").onclick = mostrarInstalar;
-$("#btnInstalarInfo").onclick = mostrarInstalar;
 
 // ---------- Avisos, edição de venda, conta ----------
 function aviso(texto, tipo = "ok") {

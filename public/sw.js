@@ -1,17 +1,14 @@
-// Service worker simples: deixa o app abrir rápido e instalável.
+// Mantém interface, identidade visual e fontes disponíveis offline.
 // Os dados sempre vêm do servidor — nada fica só no celular.
 // Funciona na raiz e no caminho /gestao-revenda (AlwaysData).
-const CACHE = "cosmetiq-v5";
+const CACHE = "cosmetiq-v6";
 const SCOPE = self.registration.scope;
 const CORE = [
   "",
   "index.html",
   "styles.css",
   "app.js",
-  "manifest.webmanifest",
   "cosmetiq.svg",
-  "icon-192.png",
-  "icon-512.png",
   "fonts/dm-sans-latin.woff2",
   "fonts/dm-serif-display-latin.woff2",
 ].map((p) => SCOPE + p);

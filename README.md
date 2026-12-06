@@ -12,7 +12,7 @@ App mobile de gestão de revenda de cosméticos, com **login separado por revend
 - **Cobranças:** vendas em aberto, da mais antiga para a mais nova, com botão **Cobrar no WhatsApp**.
 - **Relatórios:** por período (hoje, últimos 7 dias, este mês, tudo), com totais e lista de inadimplentes.
 - **Login:** criar conta com nome, usuário e senha de pelo menos 8 caracteres (senha guardada com hash). A sessão fica lembrada no aparelho e há botão **Sair**.
-- **Instalável (PWA):** manifesto + service worker + ícone Cosmetiq em SVG. No Android, instala na tela inicial sem Play Store.
+- **Uso mobile e offline:** interface responsiva; service worker mantém a interface e as fontes em cache para abrir sem conexão. Os dados continuam no servidor.
 
 ## Como os dados ficam separados
 
@@ -125,17 +125,7 @@ adicionar um Postgres com **+ New → Database → Add PostgreSQL**
 
 ### Entrar depois
 
-Abra o app instalado (ou o link) → digite **usuário e senha** → **Entrar**. A sessão fica lembrada no aparelho. Para trocar de conta no mesmo celular, toque em **Sair** no topo.
-
-## Instalar no celular (Android)
-
-1. Abra o link no **Chrome** do celular e entre com seu usuário e senha.
-2. Toque nos **três pontinhos ⋮** no canto superior direito.
-3. Toque em **“Instalar app”** (ou **“Adicionar à tela inicial”**).
-4. Confirme em **Instalar**.
-5. O ícone rosa aparece na tela inicial, como um app normal. Toque nele para abrir direto, sem precisar digitar o link de novo.
-
-O app também tem um botão **“Instalar no celular”** na aba Início, com esse mesmo passo a passo.
+Abra o link no celular ou computador → digite **usuário e senha** → **Entrar**. A sessão fica lembrada no aparelho. Para trocar de conta no mesmo celular, toque em **Sair** no topo.
 
 ## Arquivos
 
@@ -149,28 +139,25 @@ gestao-revenda-server/
 ├── .env.example         # Variáveis de ambiente (copie para .env local)
 ├── README.md
 ├── data/                # Arquivo do SQLite local (não vai para o Git)
-└── public/              # App do celular (PWA)
+└── public/              # Interface web mobile
     ├── index.html
     ├── app.js
     ├── styles.css
     ├── cosmetiq.svg
     ├── fonts/            # DM Sans + DM Serif Display (WOFF2, hospedadas localmente)
-    ├── manifest.webmanifest
     ├── sw.js
-    ├── icon-192.png / icon-512.png / app-icon.png
 ```
 
-### Fontes e atualização do PWA
+### Fontes e cache offline
 
 DM Sans e DM Serif Display ficam em `public/fonts/` e são servidas localmente;
 o app não depende de CDN para tipografia e pode carregá-las offline. Os arquivos
 e as licenças SIL Open Font License estão nessa pasta.
 
 Ao alterar arquivos estáticos pré-cacheados (HTML, CSS, JS ou fontes), incremente
-o identificador `CACHE` em `public/sw.js` (por exemplo, `cosmetiq-v5` para
-`cosmetiq-v6`). O service worker instala o novo cache e remove o anterior na
-ativação. Mantenha os caminhos das fontes em `CORE` para que continuem disponíveis
-sem conexão.
+o identificador `CACHE` em `public/sw.js`. O service worker pré-carrega os assets
+e remove o cache antigo na ativação. Mantenha os caminhos das fontes em `CORE`
+para que continuem disponíveis sem conexão.
 
 ## API (resumo)
 

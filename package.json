@@ -4,7 +4,7 @@
         "express": "^4.21.2",
         "pg": "^8.13.1"
     },
-    "description": "Gestão de Revenda de Cosméticos — servidor com login separado por revendedora, dados persistentes e PWA instalável (Android)",
+    "description": "Gestão de Revenda de Cosméticos — servidor com login separado por revendedora e dados persistentes",
     "engines": {
         "node": ">=20"
     },
