@@ -1,0 +1,10 @@
+{
+  "appId": "br.com.cosmetiq.app",
+  "appName": "Cosmetiq",
+  "webDir": "www",
+  "server": {
+    "url": "https://lumikids.alwaysdata.net/gestao-revenda/",
+    "androidScheme": "https"
+  },
+  "android": { "backgroundColor": "#FFF0F6" }
+}

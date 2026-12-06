@@ -1,0 +1,31 @@
+name: APK Android
+# Como usar: aba Actions do GitHub > "APK Android" > Run workflow. No fim, baixe "cosmetiq-apk" em Artifacts.
+on:
+  workflow_dispatch: {}
+  push:
+    tags: ['apk-*']
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - name: Gerar projeto Android e ícones
+        working-directory: android-app
+        run: |
+          npm install --no-audit --no-fund
+          npx cap add android
+          mkdir -p assets
+          convert ../public/app-icon.png -resize 1024x1024 assets/icon.png
+          npx capacitor-assets generate --android --iconBackgroundColor '#FFF0F6' --iconBackgroundColorDark '#1C1530'
+          npx cap sync android
+      - name: Compilar APK
+        working-directory: android-app/android
+        run: ./gradlew assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cosmetiq-apk
+          path: android-app/android/app/build/outputs/apk/debug/app-debug.apk
