@@ -1,115 +1,267 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#d81b60">
-<meta name="description" content="Gestão de revenda de cosméticos: clientes, vendas, pagamentos e cobranças.">
-<title>Gestão de Revenda</title>
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
-<link rel="apple-touch-icon" href="icon-512.png">
-<link rel="stylesheet" href="styles.css">
-</head>
-<body>
-<header id="topo" hidden>
-  <img src="icon-192.png" alt="Gestão de Revenda">
-  <div class="titulo"><b>Gestão de Revenda</b><span id="saudacao">Olá!</span></div>
-  <button id="btnSair" type="button">Sair</button>
-</header>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta
+      name="theme-color"
+      content="#FFF0F6"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#1C1530"
+      media="(prefers-color-scheme: dark)"
+    />
+    <meta
+      name="description"
+      content="Gestão de revenda de cosméticos: clientes, vendas, pagamentos e cobranças."
+    />
+    <title>Cosmetiq</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="cosmetiq.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png" />
+    <link rel="apple-touch-icon" href="icon-512.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header id="topo" hidden>
+      <svg class="brand-mark" viewBox="0 0 48 48" role="img" aria-label="Cosmetiq">
+        <circle cx="24" cy="24" r="23" />
+        <path d="M31.5 16.8a11 11 0 1 0 0 14.4M27 13c-1.6 2.4-1.8 4.7-.5 6.8M33 12c-1.2 1.7-1.4 3.2-.5 4.6" />
+        <circle class="brand-dot" cx="33.2" cy="11.5" r="2" />
+      </svg>
+      <div class="titulo"><b>Cosmetiq</b><span id="saudacao">Olá!</span></div>
+      <button id="btnSair" type="button">Sair</button>
+    </header>
 
-<main>
-  <!-- LOGIN / CADASTRO -->
-  <section id="auth">
-    <div class="logo"><img src="icon-512.png" alt="Sacola rosa com a letra C"></div>
-    <h1 style="text-align:center">Gestão de Revenda</h1>
-    <p class="muted" style="text-align:center">Clientes, vendas, pagamentos e cobranças — cada revendedora vê só os próprios dados.</p>
-    <div id="authMsg"></div>
-    <div class="card">
-      <div class="acoes" style="margin-top:0">
-        <button id="abaEntrar" type="button">Entrar</button>
-        <button id="abaCriar" type="button" class="sec">Criar conta</button>
-      </div>
-      <form id="formAuth">
-        <div id="campoNome" hidden><label for="nome">Seu nome</label><input id="nome" autocomplete="name" placeholder="Ex.: Maria"></div>
-        <label for="usuario">Usuário</label>
-        <input id="usuario" autocomplete="username" placeholder="Ex.: tia.maria" required>
-        <label for="senha">Senha</label>
-        <input id="senha" type="password" autocomplete="current-password" placeholder="Sua senha" required>
-        <button id="btnAuth" type="submit" style="width:100%">Entrar</button>
-      </form>
-      <p class="muted">A primeira conta criada neste aparelho fica com os dados já cadastrados, se houver. A segunda conta começa vazia.</p>
-    </div>
-    <div class="card">
-      <b>Instalar no celular (Android)</b>
-      <p class="muted">Depois de entrar, toque em “Instalar no celular” na aba Início. O ícone rosa vai para a tela inicial, como um app.</p>
-      <button type="button" class="sec" id="btnInstalarInfo" style="width:100%">Como instalar no celular</button>
-    </div>
-  </section>
-
-  <!-- APP -->
-  <div id="app" hidden>
-    <section class="tela ativa" id="tela-inicio">
-      <h1>Início</h1>
-      <div class="card"><small class="muted">SALDO EM ABERTO</small><div class="numero" id="dashAberto">R$ 0,00</div>
-        <div class="grid2" style="margin-top:12px">
-          <div><small class="muted">TOTAL RECEBIDO</small><div class="numero" id="dashRecebido" style="font-size:20px">R$ 0,00</div></div>
-          <div><small class="muted">TOTAL EM VENDAS</small><div class="numero" id="dashVendas" style="font-size:20px">R$ 0,00</div></div>
+    <main>
+      <!-- LOGIN / CADASTRO -->
+      <section id="auth">
+        <div class="logo" aria-label="Cosmetiq">
+          <svg class="brand-mark" viewBox="0 0 48 48" role="img" aria-label="Cosmetiq">
+            <circle cx="24" cy="24" r="23" />
+            <path d="M31.5 16.8a11 11 0 1 0 0 14.4M27 13c-1.6 2.4-1.8 4.7-.5 6.8M33 12c-1.2 1.7-1.4 3.2-.5 4.6" />
+            <circle class="brand-dot" cx="33.2" cy="11.5" r="2" />
+          </svg>
+          <span class="wordmark">Cosmetiq<span class="wordmark-dot">.</span></span>
         </div>
-        <p class="muted" id="dashClientes">0 clientes</p>
+        <h1 class="auth-title">Seu negócio,<br />com mais <em>beleza.</em></h1>
+        <p class="muted auth-copy">
+          Clientes, vendas e recebimentos no ritmo da sua rotina.
+        </p>
+        <div id="authMsg"></div>
+        <div class="card">
+          <div class="acoes" style="margin-top: 0">
+            <button id="abaEntrar" type="button">Entrar</button>
+            <button id="abaCriar" type="button" class="sec">Criar conta</button>
+          </div>
+          <form id="formAuth">
+            <div id="campoNome" hidden>
+              <label for="nome">Seu nome</label
+              ><input id="nome" autocomplete="name" placeholder="Ex.: Maria" />
+            </div>
+            <label for="usuario">Usuário</label>
+            <input
+              id="usuario"
+              autocomplete="username"
+              placeholder="Ex.: tia.maria"
+              required
+            />
+            <label for="senha">Senha</label>
+            <input
+              id="senha"
+              type="password"
+              autocomplete="current-password"
+              placeholder="Sua senha"
+              required
+            />
+            <button id="btnAuth" type="submit" style="width: 100%">
+              Entrar
+            </button>
+          </form>
+          <p class="muted">Uma conta para cada revendedora. Os seus dados ficam só com você.</p>
+        </div>
+        <div class="install-note">
+          <span class="install-spark" aria-hidden="true">✳</span>
+          <span>Use o Cosmetiq como app no seu celular.</span>
+          <button
+            type="button"
+            class="sec"
+            id="btnInstalarInfo"
+          >
+            Como instalar
+          </button>
+        </div>
+      </section>
+
+      <!-- APP -->
+      <div id="app" hidden>
+        <section class="tela ativa" id="tela-inicio">
+          <div class="page-heading">
+            <div><p class="eyebrow">SEU RESUMO</p><h1>Início</h1></div>
+            <span class="heading-flower" aria-hidden="true">✳</span>
+          </div>
+          <div class="card hero hero-pattern">
+            <small class="hero-label">SALDO EM ABERTO</small>
+            <div class="numero" id="dashAberto">R$ 0,00</div>
+            <div class="stat-row">
+              <div class="stat"><span>Recebido</span><b class="numero" id="dashRecebido">R$ 0,00</b></div>
+              <div class="stat"><span>Vendido</span><b class="numero" id="dashVendas">R$ 0,00</b></div>
+              <div class="stat"><span>Atrasadas</span><b class="numero" id="dashAtrasoCount">0</b></div>
+            </div>
+            <p class="hero-foot" id="dashClientes">0 clientes cadastrados</p>
+          </div>
+          <div class="section-block">
+            <div class="section-heading"><h2>Movimento</h2><span>6 meses</span></div>
+            <div class="grafico" id="grafico"></div>
+            <p class="muted" id="graficoLegenda"></p>
+          </div>
+          <div class="card aviso" id="dashAtraso" hidden></div>
+          <div class="section-block">
+            <div class="section-heading"><h2>Quem está devendo</h2><span class="section-mark" aria-hidden="true">✳</span></div>
+            <div id="devendo"></div>
+          </div>
+          <div class="utility-section">
+            <b>Instalar no celular</b>
+            <p class="muted">Deixe o app na tela inicial do Android.</p>
+            <button
+              type="button"
+              class="sec"
+              id="btnInstalar"
+              style="width: 100%"
+            >
+              Instalar no celular
+            </button>
+          </div>
+          <div class="utility-section">
+            <b>Minha conta</b>
+            <div class="acoes">
+              <button type="button" class="sec" id="btnSenha">
+                Trocar senha</button
+              ><button type="button" class="sec" id="btnExportar">
+                Exportar vendas (planilha)
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="tela" id="tela-clientes">
+          <div class="page-heading"><div><p class="eyebrow">RELACIONAMENTOS</p><h1>Clientes</h1></div><span class="heading-flower" aria-hidden="true">✳</span></div>
+          <input
+            id="buscaCliente"
+            type="search"
+            class="search-field"
+            placeholder="Buscar por nome ou celular"
+          />
+          <button id="btnNovaCliente" type="button" class="page-action">
+            Nova cliente
+          </button>
+          <div id="listaClientes" style="margin-top: 12px"></div>
+        </section>
+
+        <section class="tela" id="tela-vendas">
+          <div class="page-heading"><div><p class="eyebrow">SEU HISTÓRICO</p><h1>Vendas</h1></div><span class="heading-flower" aria-hidden="true">✳</span></div>
+          <button id="btnNovaVenda" type="button" class="page-action">
+            Nova venda
+          </button>
+          <div id="listaVendas" style="margin-top: 12px"></div>
+        </section>
+
+        <section class="tela" id="tela-cobrancas">
+          <div class="page-heading"><div><p class="eyebrow">ACOMPANHAMENTO</p><h1>Cobranças</h1></div><span class="heading-flower" aria-hidden="true">✳</span></div>
+          <p class="muted">Ordenadas pelo vencimento da próxima parcela.</p>
+          <div id="listaCobrancas"></div>
+        </section>
+
+        <section class="tela" id="tela-relatorios">
+          <div class="page-heading"><div><p class="eyebrow">VISÃO DO NEGÓCIO</p><h1>Relatórios</h1></div><span class="heading-flower" aria-hidden="true">✳</span></div>
+          <label for="periodo">Período</label>
+          <select id="periodo">
+            <option value="hoje">Hoje</option>
+            <option value="semana">Últimos 7 dias</option>
+            <option value="mes" selected>Este mês</option>
+            <option value="tudo">Tudo</option>
+          </select>
+          <div class="card hero report-summary">
+            <div class="grid2">
+              <div>
+                <small class="muted">VENDAS NO PERÍODO</small>
+                <div class="numero" id="relVendas" style="font-size: 20px">
+                  R$ 0,00
+                </div>
+              </div>
+              <div>
+                <small class="muted">RECEBIDO</small>
+                <div class="numero" id="relRecebido" style="font-size: 20px">
+                  R$ 0,00
+                </div>
+              </div>
+            </div>
+            <p class="muted" id="relResumo"></p>
+          </div>
+          <div class="card">
+            <b>Inadimplentes</b>
+            <div id="relInadimplentes"></div>
+          </div>
+          <div id="relLista"></div>
+        </section>
       </div>
-      <div class="card"><b>Últimos 6 meses</b><div class="grafico" id="grafico"></div><p class="muted" id="graficoLegenda"></p></div>
-      <div class="card"><b>Quem está devendo</b><div id="devendo"></div></div>
-      <div class="card"><b>Instalar no celular</b><p class="muted">Deixe o app na tela inicial do Android.</p><button type="button" class="sec" id="btnInstalar" style="width:100%">Instalar no celular</button></div>
-    </section>
+    </main>
 
-    <section class="tela" id="tela-clientes">
-      <h1>Clientes</h1>
-      <input id="buscaCliente" type="search" placeholder="Buscar por nome ou celular">
-      <button id="btnNovaCliente" type="button" style="width:100%">+ Nova cliente</button>
-      <div id="listaClientes" style="margin-top:12px"></div>
-    </section>
+    <nav id="menu" hidden>
+      <button type="button" data-tela="inicio" class="ativo">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"
+          /></svg
+        >Início
+      </button>
+      <button type="button" data-tela="clientes">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="9" cy="8" r="3.5" />
+          <path d="M2.5 20a6.5 6.5 0 0 1 13 0" />
+          <circle cx="17" cy="9" r="2.5" />
+          <path d="M17 14a5 5 0 0 1 4.5 5" /></svg
+        >Clientes
+      </button>
+      <button type="button" id="btnVendaRapida" class="nav-create" aria-label="Nova venda">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+        <span>Nova</span>
+      </button>
+      <button type="button" data-tela="vendas">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 8h14l-1 12H6z" />
+          <path d="M9 8V6a3 3 0 0 1 6 0v2" /></svg
+        >Vendas
+      </button>
+      <button type="button" data-tela="cobrancas">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 5h16v11H9l-5 4z" /></svg
+        >Cobranças
+      </button>
+      <button type="button" data-tela="relatorios">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 20V10M10 20V4M16 20v-8M22 20H2" /></svg
+        >Relatórios
+      </button>
+    </nav>
 
-    <section class="tela" id="tela-vendas">
-      <h1>Vendas</h1>
-      <button id="btnNovaVenda" type="button" style="width:100%">+ Nova venda</button>
-      <div id="listaVendas" style="margin-top:12px"></div>
-    </section>
+    <div class="modal" id="modal" role="dialog" aria-modal="true">
+      <div class="caixa" id="modalCaixa"></div>
+    </div>
 
-    <section class="tela" id="tela-cobrancas">
-      <h1>Cobranças</h1>
-      <p class="muted">Vendas em aberto, da mais antiga para a mais nova.</p>
-      <div id="listaCobrancas"></div>
-    </section>
-
-    <section class="tela" id="tela-relatorios">
-      <h1>Relatórios</h1>
-      <label for="periodo">Período</label>
-      <select id="periodo"><option value="hoje">Hoje</option><option value="semana">Últimos 7 dias</option><option value="mes" selected>Este mês</option><option value="tudo">Tudo</option></select>
-      <div class="card"><div class="grid2">
-        <div><small class="muted">VENDAS NO PERÍODO</small><div class="numero" id="relVendas" style="font-size:20px">R$ 0,00</div></div>
-        <div><small class="muted">RECEBIDO</small><div class="numero" id="relRecebido" style="font-size:20px">R$ 0,00</div></div>
-      </div><p class="muted" id="relResumo"></p></div>
-      <div class="card"><b>Inadimplentes</b><div id="relInadimplentes"></div></div>
-      <div id="relLista"></div>
-    </section>
-  </div>
-</main>
-
-<nav id="menu" hidden>
-  <button type="button" data-tela="inicio" class="ativo"><span class="ico">🏠</span>Início</button>
-  <button type="button" data-tela="clientes"><span class="ico">👥</span>Clientes</button>
-  <button type="button" data-tela="vendas"><span class="ico">🛍️</span>Vendas</button>
-  <button type="button" data-tela="cobrancas"><span class="ico">💬</span>Cobranças</button>
-  <button type="button" data-tela="relatorios"><span class="ico">📊</span>Relatórios</button>
-</nav>
-
-<div class="modal" id="modal"><div class="caixa" id="modalCaixa"></div></div>
-
-<script src="app.js"></script>
-<script>
-if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {})); }
-</script>
-</body>
+    <script src="app.js"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () =>
+          navigator.serviceWorker.register("sw.js").catch(() => {}),
+        );
+      }
+    </script>
+  </body>
 </html>

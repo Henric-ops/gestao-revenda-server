@@ -1,4 +1,4 @@
-# Gestão de Revenda — versão com servidor
+# Cosmetiq — gestão de revenda
 
 App mobile de gestão de revenda de cosméticos, com **login separado por revendedora**: a tia e a mãe criam cada uma a sua conta e cada uma vê **só os próprios dados** — clientes, vendas, pagamentos, cobranças e relatórios. Os dados ficam salvos no banco do servidor e **não somem** ao fechar, recarregar ou trocar de celular.
 
@@ -11,8 +11,8 @@ App mobile de gestão de revenda de cosméticos, com **login separado por revend
 - **Vendas:** lançar venda com produtos, valor, forma de pagamento, parcelas e data; ver parcelas e o que falta pagar.
 - **Cobranças:** vendas em aberto, da mais antiga para a mais nova, com botão **Cobrar no WhatsApp**.
 - **Relatórios:** por período (hoje, últimos 7 dias, este mês, tudo), com totais e lista de inadimplentes.
-- **Login:** criar conta com nome, usuário e senha (senha guardada com hash). A sessão fica lembrada no aparelho e há botão **Sair**.
-- **Instalável (PWA):** manifesto + service worker + ícone rosa (sacola com a letra C). No Android, instala na tela inicial sem Play Store.
+- **Login:** criar conta com nome, usuário e senha de pelo menos 8 caracteres (senha guardada com hash). A sessão fica lembrada no aparelho e há botão **Sair**.
+- **Instalável (PWA):** manifesto + service worker + ícone Cosmetiq em SVG. No Android, instala na tela inicial sem Play Store.
 
 ## Como os dados ficam separados
 
@@ -153,10 +153,24 @@ gestao-revenda-server/
     ├── index.html
     ├── app.js
     ├── styles.css
+    ├── cosmetiq.svg
+    ├── fonts/            # DM Sans + DM Serif Display (WOFF2, hospedadas localmente)
     ├── manifest.webmanifest
     ├── sw.js
     ├── icon-192.png / icon-512.png / app-icon.png
 ```
+
+### Fontes e atualização do PWA
+
+DM Sans e DM Serif Display ficam em `public/fonts/` e são servidas localmente;
+o app não depende de CDN para tipografia e pode carregá-las offline. Os arquivos
+e as licenças SIL Open Font License estão nessa pasta.
+
+Ao alterar arquivos estáticos pré-cacheados (HTML, CSS, JS ou fontes), incremente
+o identificador `CACHE` em `public/sw.js` (por exemplo, `cosmetiq-v5` para
+`cosmetiq-v6`). O service worker instala o novo cache e remove o anterior na
+ativação. Mantenha os caminhos das fontes em `CORE` para que continuem disponíveis
+sem conexão.
 
 ## API (resumo)
 

@@ -2,8 +2,8 @@
 // (Railway) ou quando as variáveis separadas do Postgres estiverem definidas (AlwaysData:
 // PGHOST, PGPORT, PGDATABASE, PGUSER, PGPASSWORD).
 // Todas as tabelas carregam user_id — nenhum dado é compartilhado entre contas.
-const fs = require('fs');
-const path = require('path');
+const fs = require("fs");
+const path = require("path");
 
 // AlwaysData entrega o Postgres em variáveis separadas, não em DATABASE_URL.
 // Se DATABASE_URL não existir, monta a URL a partir de PGHOST/PGUSER/PGPASSWORD.
@@ -11,16 +11,17 @@ function effectiveDatabaseUrl() {
   if (process.env.DATABASE_URL) return process.env.DATABASE_URL;
   const { PGHOST, PGPORT, PGDATABASE, PGUSER, PGPASSWORD } = process.env;
   if (PGHOST && PGDATABASE && PGUSER) {
-    const port = PGPORT || '5432';
+    const port = PGPORT || "5432";
     const user = encodeURIComponent(PGUSER);
-    const pass = PGPASSWORD ? ':' + encodeURIComponent(PGPASSWORD) : '';
+    const pass = PGPASSWORD ? ":" + encodeURIComponent(PGPASSWORD) : "";
     return `postgresql://${user}${pass}@${PGHOST}:${port}/${PGDATABASE}`;
   }
   return null;
 }
 
 const DATABASE_URL = effectiveDatabaseUrl();
-const isPostgres = !!DATABASE_URL && /^(postgres|postgresql):\/\//i.test(DATABASE_URL);
+const isPostgres =
+  !!DATABASE_URL && /^(postgres|postgresql):\/\//i.test(DATABASE_URL);
 
 let pool = null;
 let sqlite = null;
@@ -141,26 +142,36 @@ CREATE INDEX IF NOT EXISTS idx_sessions_token ON sessions(token_hash);
 
 // Converte placeholders $1,$2... para ? no SQLite.
 function toSqliteSql(sql) {
-  return sql.replace(/\$\d+/g, '?');
+  return sql.replace(/\$(\d+)/g, "?$1");
 }
 
 async function init() {
   if (isPostgres) {
-    const { Pool } = require('pg');
+    const { Pool, types } = require("pg");
+    // DATE vira texto 'AAAA-MM-DD' (senão o pg devolve objeto Date e as datas quebram) e NUMERIC vira número.
+    types.setTypeParser(1082, (v) => v);
+    types.setTypeParser(1700, (v) => parseFloat(v));
     // AlwaysData: Postgres interno não precisa de SSL. Desligue com PGSSL=false
     // ou PGSSLMODE=disable. Railway / externos: mantém SSL com rejectUnauthorized:false.
-    const sslOff = process.env.PGSSL === 'false' || process.env.PGSSLMODE === 'disable';
-    pool = new Pool({ connectionString: DATABASE_URL, ssl: sslOff ? false : { rejectUnauthorized: false } });
+    const sslOff =
+      process.env.PGSSL === "false" || process.env.PGSSLMODE === "disable";
+    pool = new Pool({
+      connectionString: DATABASE_URL,
+      ssl: sslOff ? false : { rejectUnauthorized: false },
+      max: 5,
+    });
+    pool.on("error", (e) => console.error("[db] erro no pool:", e.message));
     await pool.query(PG_DDL);
-    console.log('[db] Postgres conectado');
+    console.log("[db] Postgres conectado");
   } else {
-    const { DatabaseSync } = require('node:sqlite');
-    const file = process.env.DATABASE_FILE || path.join(__dirname, 'data', 'app.db');
+    const { DatabaseSync } = require("node:sqlite");
+    const file =
+      process.env.DATABASE_FILE || path.join(__dirname, "data", "app.db");
     fs.mkdirSync(path.dirname(file), { recursive: true });
     sqlite = new DatabaseSync(file);
-    sqlite.exec('PRAGMA foreign_keys = ON;');
+    sqlite.exec("PRAGMA foreign_keys = ON;");
     sqlite.exec(SQLITE_DDL);
-    console.log('[db] SQLite em ' + file);
+    console.log("[db] SQLite em " + file);
   }
 }
 
@@ -183,7 +194,8 @@ async function run(sql, params = []) {
   if (isPostgres) {
     const returning = /RETURNING/i.test(sql);
     const res = await pool.query(sql, params);
-    if (returning && res.rows[0]) return { id: res.rows[0].id, changes: res.rowCount, row: res.rows[0] };
+    if (returning && res.rows[0])
+      return { id: res.rows[0].id, changes: res.rowCount, row: res.rows[0] };
     return { id: null, changes: res.rowCount };
   }
   const stmt = sqlite.prepare(toSqliteSql(sql));

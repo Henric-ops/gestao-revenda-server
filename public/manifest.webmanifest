@@ -1,8 +1,14 @@
 {
-  "background_color": "#fff5f8",
+  "background_color": "#FFF0F6",
   "description": "Gestão de revenda de cosméticos: clientes, vendas, pagamentos e cobranças.",
   "display": "standalone",
   "icons": [
+    {
+      "purpose": "any",
+      "sizes": "any",
+      "src": "cosmetiq.svg",
+      "type": "image/svg+xml"
+    },
     {
       "purpose": "any",
       "sizes": "192x192",
@@ -22,10 +28,10 @@
       "type": "image/png"
     }
   ],
-  "name": "Gestão de Revenda",
+  "name": "Cosmetiq",
   "orientation": "portrait",
   "scope": "./",
-  "short_name": "Revenda",
+  "short_name": "Cosmetiq",
   "start_url": "./",
-  "theme_color": "#d81b60"
+  "theme_color": "#C13584"
 }

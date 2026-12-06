@@ -1,1 +1,20 @@
-{"dependencies":{"bcryptjs":"^2.4.3","express":"^4.21.2","pg":"^8.13.1"},"description":"Gestão de Revenda de Cosméticos — servidor com login separado por revendedora, dados persistentes e PWA instalável (Android)","engines":{"node":">=20"},"main":"server.js","name":"gestao-revenda-server","scripts":{"dev":"node server.js","start":"node server.js"},"type":"commonjs","version":"1.2.0"}
+{
+    "dependencies": {
+        "bcryptjs": "^2.4.3",
+        "express": "^4.21.2",
+        "pg": "^8.13.1"
+    },
+    "description": "Gestão de Revenda de Cosméticos — servidor com login separado por revendedora, dados persistentes e PWA instalável (Android)",
+    "engines": {
+        "node": ">=20"
+    },
+    "main": "server.js",
+    "name": "gestao-revenda-server",
+    "scripts": {
+        "dev": "node server.js",
+        "start": "node server.js",
+        "test": "bash test/smoke.sh"
+    },
+    "type": "commonjs",
+    "version": "1.4.0"
+}
