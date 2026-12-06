@@ -20,7 +20,17 @@ jobs:
           npx cap add android
           sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick
           mkdir -p assets
-          convert ../public/app-icon.png -resize 1024x1024 assets/icon.png
+          ICON=""
+          for f in ../public/app-icon.png ../public/icon-512.png; do
+            if [ -f "$f" ]; then ICON="$f"; break; fi
+          done
+          if [ -z "$ICON" ]; then
+            echo "Nenhum ícone encontrado em public/. Conteúdo da pasta:"; ls -la ../public || true
+            convert -size 1024x1024 xc:'#C13584' assets/icon.png
+          else
+            echo "Usando o ícone $ICON"
+            convert "$ICON" -resize 1024x1024 assets/icon.png
+          fi
           npx capacitor-assets generate --android --iconBackgroundColor '#FFF0F6' --iconBackgroundColorDark '#1C1530'
           npx cap sync android
       - name: Compilar APK
