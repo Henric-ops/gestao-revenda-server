@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#d81b60">
+<meta name="description" content="Gestão de revenda de cosméticos: clientes, vendas, pagamentos e cobranças.">
+<title>Gestão de Revenda</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="apple-touch-icon" href="icon-512.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header id="topo" hidden>
+  <img src="icon-192.png" alt="Gestão de Revenda">
+  <div class="titulo"><b>Gestão de Revenda</b><span id="saudacao">Olá!</span></div>
+  <button id="btnSair" type="button">Sair</button>
+</header>
+
+<main>
+  <!-- LOGIN / CADASTRO -->
+  <section id="auth">
+    <div class="logo"><img src="icon-512.png" alt="Sacola rosa com a letra C"></div>
+    <h1 style="text-align:center">Gestão de Revenda</h1>
+    <p class="muted" style="text-align:center">Clientes, vendas, pagamentos e cobranças — cada revendedora vê só os próprios dados.</p>
+    <div id="authMsg"></div>
+    <div class="card">
+      <div class="acoes" style="margin-top:0">
+        <button id="abaEntrar" type="button">Entrar</button>
+        <button id="abaCriar" type="button" class="sec">Criar conta</button>
+      </div>
+      <form id="formAuth">
+        <div id="campoNome" hidden><label for="nome">Seu nome</label><input id="nome" autocomplete="name" placeholder="Ex.: Maria"></div>
+        <label for="usuario">Usuário</label>
+        <input id="usuario" autocomplete="username" placeholder="Ex.: tia.maria" required>
+        <label for="senha">Senha</label>
+        <input id="senha" type="password" autocomplete="current-password" placeholder="Sua senha" required>
+        <button id="btnAuth" type="submit" style="width:100%">Entrar</button>
+      </form>
+      <p class="muted">A primeira conta criada neste aparelho fica com os dados já cadastrados, se houver. A segunda conta começa vazia.</p>
+    </div>
+    <div class="card">
+      <b>Instalar no celular (Android)</b>
+      <p class="muted">Depois de entrar, toque em “Instalar no celular” na aba Início. O ícone rosa vai para a tela inicial, como um app.</p>
+      <button type="button" class="sec" id="btnInstalarInfo" style="width:100%">Como instalar no celular</button>
+    </div>
+  </section>
+
+  <!-- APP -->
+  <div id="app" hidden>
+    <section class="tela ativa" id="tela-inicio">
+      <h1>Início</h1>
+      <div class="card"><small class="muted">SALDO EM ABERTO</small><div class="numero" id="dashAberto">R$ 0,00</div>
+        <div class="grid2" style="margin-top:12px">
+          <div><small class="muted">TOTAL RECEBIDO</small><div class="numero" id="dashRecebido" style="font-size:20px">R$ 0,00</div></div>
+          <div><small class="muted">TOTAL EM VENDAS</small><div class="numero" id="dashVendas" style="font-size:20px">R$ 0,00</div></div>
+        </div>
+        <p class="muted" id="dashClientes">0 clientes</p>
+      </div>
+      <div class="card"><b>Últimos 6 meses</b><div class="grafico" id="grafico"></div><p class="muted" id="graficoLegenda"></p></div>
+      <div class="card"><b>Quem está devendo</b><div id="devendo"></div></div>
+      <div class="card"><b>Instalar no celular</b><p class="muted">Deixe o app na tela inicial do Android.</p><button type="button" class="sec" id="btnInstalar" style="width:100%">Instalar no celular</button></div>
+    </section>
+
+    <section class="tela" id="tela-clientes">
+      <h1>Clientes</h1>
+      <input id="buscaCliente" type="search" placeholder="Buscar por nome ou celular">
+      <button id="btnNovaCliente" type="button" style="width:100%">+ Nova cliente</button>
+      <div id="listaClientes" style="margin-top:12px"></div>
+    </section>
+
+    <section class="tela" id="tela-vendas">
+      <h1>Vendas</h1>
+      <button id="btnNovaVenda" type="button" style="width:100%">+ Nova venda</button>
+      <div id="listaVendas" style="margin-top:12px"></div>
+    </section>
+
+    <section class="tela" id="tela-cobrancas">
+      <h1>Cobranças</h1>
+      <p class="muted">Vendas em aberto, da mais antiga para a mais nova.</p>
+      <div id="listaCobrancas"></div>
+    </section>
+
+    <section class="tela" id="tela-relatorios">
+      <h1>Relatórios</h1>
+      <label for="periodo">Período</label>
+      <select id="periodo"><option value="hoje">Hoje</option><option value="semana">Últimos 7 dias</option><option value="mes" selected>Este mês</option><option value="tudo">Tudo</option></select>
+      <div class="card"><div class="grid2">
+        <div><small class="muted">VENDAS NO PERÍODO</small><div class="numero" id="relVendas" style="font-size:20px">R$ 0,00</div></div>
+        <div><small class="muted">RECEBIDO</small><div class="numero" id="relRecebido" style="font-size:20px">R$ 0,00</div></div>
+      </div><p class="muted" id="relResumo"></p></div>
+      <div class="card"><b>Inadimplentes</b><div id="relInadimplentes"></div></div>
+      <div id="relLista"></div>
+    </section>
+  </div>
+</main>
+
+<nav id="menu" hidden>
+  <button type="button" data-tela="inicio" class="ativo"><span class="ico">🏠</span>Início</button>
+  <button type="button" data-tela="clientes"><span class="ico">👥</span>Clientes</button>
+  <button type="button" data-tela="vendas"><span class="ico">🛍️</span>Vendas</button>
+  <button type="button" data-tela="cobrancas"><span class="ico">💬</span>Cobranças</button>
+  <button type="button" data-tela="relatorios"><span class="ico">📊</span>Relatórios</button>
+</nav>
+
+<div class="modal" id="modal"><div class="caixa" id="modalCaixa"></div></div>
+
+<script src="app.js"></script>
+<script>
+if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {})); }
+</script>
+</body>
+</html>
